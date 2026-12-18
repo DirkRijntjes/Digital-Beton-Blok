@@ -52,7 +52,6 @@ namespace ProjectConfig
 
     //-----------------------------------------------------------------------------------------------------------------------
     // HX711 load cell configuration
-
     // HX711 load cell pins (may change not certain yet)
     constexpr int loadcell_dout_pin = 2; // HX711 DOUT pin
     constexpr int loadcell_sck_pin = 3;  // HX711 SCK pin
@@ -60,6 +59,18 @@ namespace ProjectConfig
     constexpr unsigned long HX711_READY_TIMEOUT_MS = 1000UL;
     constexpr uint8_t HX711_TARE_SAMPLES = 10;
     constexpr float HX711_SCALE_FACTOR = 2280.0f; // Calibrate for this load cell and desired units
+
+    //---------------------------------------------------------------------------------------------------------------
+    // Optical quadrature encoder (Teensy 4.0 pins; keep clear of Wire1 on pins 16/17)
+    constexpr int ENCODER_PIN_1 = 6;
+    constexpr int ENCODER_PIN_2 = 7;
+    constexpr int ENCODER_DIRECTION = 1; // Use -1 to reverse reported direction
+    constexpr unsigned long SAMPLE_RATE_mS_ENCODER = 100UL;
+    constexpr float PULLEY_CIRCUMFERENCE_MM = 139.8f;
+    // Effective quadrature counts per pulley revolution; verify against the encoder datasheet.
+    constexpr int32_t ENCODER_COUNTS_PER_REV = 720;
+    const int minStoppedSession = 5;                                    // in sec
+    const int minMovementDetected = 15;                                 // in sec
 
   //---------------------------------------------------------------------------------------------------------------
   // INA219 Configuration Bit Masks 
